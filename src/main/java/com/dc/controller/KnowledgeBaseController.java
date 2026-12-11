@@ -1,13 +1,20 @@
 package com.dc.controller;
 
+import com.dc.service.RagKnowledgeBaseService;
 import com.dc.vo.*;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 /** V1 接口骨架，暂未实现业务逻辑。 */
 @RestController
 @RequestMapping("/api/v1/knowledge-bases")
+@Slf4j
 public class KnowledgeBaseController {
+
+    @Autowired
+    private RagKnowledgeBaseService ragKnowledgeBaseService;
 
     /**
      * 查询知识库列表。
@@ -18,7 +25,8 @@ public class KnowledgeBaseController {
     @GetMapping
     public ApiResponse<List<KnowledgeBaseVO>> list() {
         // TODO: 实现业务逻辑后，将 code 改为 0。
-        return new ApiResponse<>(501, "接口暂未实现", List.of());
+        List<KnowledgeBaseVO> list = ragKnowledgeBaseService.lists();
+        return new ApiResponse<>(0, "接口暂未实现", list);
     }
 
     /**
@@ -30,7 +38,13 @@ public class KnowledgeBaseController {
      */
     @PostMapping
     public ApiResponse<KnowledgeBaseVO> create(@RequestBody KnowledgeBaseCreateRequest request) {
-        // TODO: 实现业务逻辑后，将 code 改为 0。
+
+        try {
+            KnowledgeBaseVO knowledgeBaseVO = ragKnowledgeBaseService.create(request);
+            return new ApiResponse<>(0, "接口暂未实现", knowledgeBaseVO);
+        } catch (Exception e) {
+           log.error("Knowledge create error={}",e);
+        }
         return new ApiResponse<>(501, "接口暂未实现", new KnowledgeBaseVO());
     }
 
@@ -44,6 +58,10 @@ public class KnowledgeBaseController {
     @DeleteMapping("/{id}")
     public ApiResponse<Void> delete(@PathVariable("id") Long id) {
         // TODO: 实现业务逻辑后，将 code 改为 0。
+        boolean b = ragKnowledgeBaseService.removeById(id);
+        if(b){
+            return new ApiResponse<>(0, "删除成功", null);
+        }
         return new ApiResponse<>(501, "接口暂未实现", null);
     }
 }

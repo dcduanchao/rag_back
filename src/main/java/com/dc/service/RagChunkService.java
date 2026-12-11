@@ -2,6 +2,10 @@ package com.dc.service;
 
 import com.dc.entity.RagChunk;
 import com.baomidou.mybatisplus.spring.service.IService;
+import com.dc.vo.ChunkContentVO;
+import com.dc.vo.ChunkPreviewRequest;
+
+import java.util.List;
 
 /**
 * @author duan
@@ -10,4 +14,5 @@ import com.baomidou.mybatisplus.spring.service.IService;
 */
 public interface RagChunkService extends IService<RagChunk> {
 
+    List<ChunkContentVO> preview(ChunkPreviewRequest request);
 }

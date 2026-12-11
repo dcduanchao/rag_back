@@ -1,6 +1,8 @@
 package com.dc.controller;
 
+import com.dc.service.RagDocumentService;
 import com.dc.vo.*;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -8,6 +10,9 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/documents")
 public class DocumentController {
+
+    @Autowired
+    private RagDocumentService ragDocumentService;
 
     /**
      * 查询指定知识库的文档列表。
@@ -19,7 +24,8 @@ public class DocumentController {
     @GetMapping
     public ApiResponse<List<DocumentVO>> list(@RequestParam("knowledgeBaseId") Long knowledgeBaseId) {
         // TODO: 实现业务逻辑后，将 code 改为 0。
-        return new ApiResponse<>(501, "接口暂未实现", List.of());
+        List<DocumentVO> list = ragDocumentService.finByKnowledgeBaseId(knowledgeBaseId);
+        return new ApiResponse<>(0, "成功", list);
     }
 
     /**

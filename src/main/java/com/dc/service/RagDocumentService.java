@@ -2,6 +2,9 @@ package com.dc.service;
 
 import com.dc.entity.RagDocument;
 import com.baomidou.mybatisplus.spring.service.IService;
+import com.dc.vo.DocumentVO;
+
+import java.util.List;
 
 /**
 * @author duan
@@ -10,4 +13,5 @@ import com.baomidou.mybatisplus.spring.service.IService;
 */
 public interface RagDocumentService extends IService<RagDocument> {
 
+    List<DocumentVO> finByKnowledgeBaseId(Long knowledgeBaseId);
 }

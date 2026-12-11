@@ -1,6 +1,8 @@
 package com.dc.controller;
 
+import com.dc.service.RagChunkService;
 import com.dc.vo.*;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -8,6 +10,9 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/chunks")
 public class ChunkController {
+
+    @Autowired
+    private RagChunkService ragChunkService;
 
     /**
      * 预览文本切块结果。
@@ -18,8 +23,9 @@ public class ChunkController {
      */
     @PostMapping("/preview")
     public ApiResponse<List<ChunkContentVO>> preview(@RequestBody ChunkPreviewRequest request) {
-        // TODO: 实现业务逻辑后，将 code 改为 0。
-        return new ApiResponse<>(501, "接口暂未实现", List.of());
+
+        List<ChunkContentVO> list =  ragChunkService.preview(request);
+        return new ApiResponse<>(0, "成功", list);
     }
 
     /**
