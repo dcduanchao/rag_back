@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dc.mapper.RagChunkMapper">
+
+    <resultMap id="BaseResultMap" type="com.dc.entity.RagChunk">
+            <id property="id" column="id" />
+            <result property="documentId" column="document_id" />
+            <result property="chunkIndex" column="chunk_index" />
+            <result property="vectorId" column="vector_id" />
+            <result property="indexStatus" column="index_status" />
+            <result property="pageNumber" column="page_number" />
+            <result property="parentChunkId" column="parent_chunk_id" />
+            <result property="createdAt" column="created_at" />
+            <result property="updatedAt" column="updated_at" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,document_id,chunk_index,vector_id,index_status,page_number,
+        parent_chunk_id,created_at,updated_at,content,metadata
+    </sql>
+</mapper>

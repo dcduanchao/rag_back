@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dc.mapper.RagDocumentMapper">
+
+    <resultMap id="BaseResultMap" type="com.dc.entity.RagDocument">
+            <id property="id" column="id" />
+            <result property="knowledgeBaseId" column="knowledge_base_id" />
+            <result property="name" column="name" />
+            <result property="strategy" column="strategy" />
+            <result property="chunkSize" column="chunk_size" />
+            <result property="overlap" column="overlap" />
+            <result property="status" column="status" />
+            <result property="createdAt" column="created_at" />
+            <result property="updatedAt" column="updated_at" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,knowledge_base_id,name,strategy,chunk_size,overlap,
+        status,created_at,updated_at,content,error_message
+    </sql>
+</mapper>
