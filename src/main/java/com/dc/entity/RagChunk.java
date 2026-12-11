@@ -29,11 +29,11 @@ public class RagChunk {
      * 切片顺序，从0开始
      */
     private int chunkIndex;
-
     /**
      * 独立Qdrant UUID，不是业务主键
      */
     private String vectorId;
+
 
     /**
      * PENDING/READY/FAILED
@@ -48,7 +48,7 @@ public class RagChunk {
     /**
      * 父切片ID，预留
      */
-    private Long parentChunkId;
+    private String parentChunkId;
 
     /**
      * 

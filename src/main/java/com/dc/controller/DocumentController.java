@@ -38,7 +38,8 @@ public class DocumentController {
     @PostMapping
     public ApiResponse<DocumentVO> create(@RequestBody DocumentCreateRequest request) {
         // TODO: 实现业务逻辑后，将 code 改为 0。
-        return new ApiResponse<>(501, "接口暂未实现", new DocumentVO());
+        DocumentVO vo =  ragDocumentService.create(request);
+        return new ApiResponse<>(0, "成功",vo);
     }
 
     /**
@@ -50,8 +51,8 @@ public class DocumentController {
      */
     @GetMapping("/{id}/chunks")
     public ApiResponse<List<ChunkVO>> listChunks(@PathVariable("id") Long id) {
-        // TODO: 实现业务逻辑后，将 code 改为 0。
-        return new ApiResponse<>(501, "接口暂未实现", List.of());
+        List<ChunkVO> list = ragDocumentService.listChunks(id);
+        return new ApiResponse<>(0, "success", list);
     }
 
     /**
@@ -64,7 +65,11 @@ public class DocumentController {
     @PostMapping("/{id}/index")
     public ApiResponse<DocumentVO> index(@PathVariable("id") Long id) {
         // TODO: 实现业务逻辑后，将 code 改为 0。
-        return new ApiResponse<>(501, "接口暂未实现", new DocumentVO());
+        DocumentVO vo =  ragDocumentService.index(id);
+        if(null!=vo){
+            return new ApiResponse<>(0, "成功", vo);
+        }
+        return new ApiResponse<>(501, "error", null);
     }
 
     /**

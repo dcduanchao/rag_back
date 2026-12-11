@@ -18,4 +18,5 @@ public interface RagKnowledgeBaseService extends IService<RagKnowledgeBase> {
 
     List<KnowledgeBaseVO> lists();
 
+    RagKnowledgeBase findNameById(long id);
 }

@@ -2,6 +2,8 @@ package com.dc.service;
 
 import com.dc.entity.RagDocument;
 import com.baomidou.mybatisplus.spring.service.IService;
+import com.dc.vo.ChunkVO;
+import com.dc.vo.DocumentCreateRequest;
 import com.dc.vo.DocumentVO;
 
 import java.util.List;
@@ -14,4 +16,10 @@ import java.util.List;
 public interface RagDocumentService extends IService<RagDocument> {
 
     List<DocumentVO> finByKnowledgeBaseId(Long knowledgeBaseId);
+
+    DocumentVO create(DocumentCreateRequest request);
+
+    List<ChunkVO> listChunks(Long id);
+
+    DocumentVO index(Long id);
 }

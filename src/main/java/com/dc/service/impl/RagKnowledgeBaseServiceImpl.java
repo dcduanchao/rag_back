@@ -78,6 +78,11 @@ public class RagKnowledgeBaseServiceImpl extends ServiceImpl<RagKnowledgeBaseMap
         return collect;
 
     }
+
+    @Override
+    public RagKnowledgeBase findNameById(long id) {
+        return ragKnowledgeBaseMapper.selectById(id);
+    }
 }
 
 

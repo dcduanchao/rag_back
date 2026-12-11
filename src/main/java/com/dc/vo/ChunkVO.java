@@ -2,6 +2,8 @@ package com.dc.vo;
 
 import lombok.Data;
 
+import java.util.Map;
+
 @Data
 public class ChunkVO {
     /** 切片 ID */
@@ -21,4 +23,6 @@ public class ChunkVO {
 
     /** PENDING / READY / FAILED */
     private String indexStatus;
+
+    private Map<String, Object> metadata;
 }
